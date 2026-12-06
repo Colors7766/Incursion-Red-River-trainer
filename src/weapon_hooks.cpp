@@ -17,11 +17,11 @@
 
 namespace {
 // Checked against the live PE and calls in the reflected native thunks.
-constexpr uintptr_t coreTickRva=0x6412cc0, recoilRva=0x6509610,
-    multiplierRva=0x6509660, spreadRva=0x6509b40, stackRva=0x64c5dc0;
-constexpr uintptr_t bulletDamageRva=0x643c1e0, pointDamageRva=0x643c2e0;
-constexpr uintptr_t objectsRva=0xc134f60, worldRva=0xc2c6b98, namesRva=0xc050e00;
-constexpr DWORD timestamp=0x41e01d02, imageSize=0xcf84000;
+constexpr uintptr_t coreTickRva=0x640cf80, recoilRva=0x64b3760,
+    multiplierRva=0x64b37c0, spreadRva=0x64b4930, stackRva=0x648f150;
+constexpr uintptr_t bulletDamageRva=0x63f9230, pointDamageRva=0x63f9330;
+constexpr uintptr_t objectsRva=0xc1381c0, worldRva=0xc2cab08, namesRva=0xc053f80;
+constexpr DWORD timestamp=0x0a78b087, imageSize=0xcf86000;
 constexpr UINT cleanupMessage=WM_APP+0x517;
 
 struct ResourceDefinition {
