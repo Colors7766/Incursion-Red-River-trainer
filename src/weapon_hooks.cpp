@@ -16,12 +16,12 @@
 #include <unordered_set>
 
 namespace {
-// Checked against the live PE and calls in the reflected native thunks.
-constexpr uintptr_t coreTickRva=0x640cf80, recoilRva=0x64b3760,
-    multiplierRva=0x64b37c0, spreadRva=0x64b4930, stackRva=0x648f150;
-constexpr uintptr_t bulletDamageRva=0x63f9230, pointDamageRva=0x63f9330;
-constexpr uintptr_t objectsRva=0xc1381c0, worldRva=0xc2cab08, namesRva=0xc053f80;
-constexpr DWORD timestamp=0x0a78b087, imageSize=0xcf86000;
+// Steam build 27458568: core component vtable and reflected native calls.
+constexpr uintptr_t coreTickRva=0x64116c0, recoilRva=0x6453b30,
+    multiplierRva=0x6453b90, spreadRva=0x64547d0, stackRva=0x6553b90;
+constexpr uintptr_t bulletDamageRva=0x64f4f10, pointDamageRva=0x64f5010;
+constexpr uintptr_t objectsRva=0xc1cbec0, worldRva=0xc35e808, namesRva=0xc0e7c80;
+constexpr DWORD timestamp=0xdd796000, imageSize=0xd027000;
 constexpr UINT cleanupMessage=WM_APP+0x517;
 
 struct ResourceDefinition {
