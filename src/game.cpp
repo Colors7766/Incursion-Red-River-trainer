@@ -1,3 +1,4 @@
+#include "game_build.h"
 #include "game.h"
 #include <cmath>
 #include <cstring>
@@ -646,7 +647,7 @@ const GameReader::SkeletonLayout* GameReader::skeletonLayout(uintptr_t asset, in
 
 uintptr_t GameReader::findWorldGlobal() const {
     // Observed RVA for this installed executable; object identities guard this binding.
-    const auto slot = module_ + 0xC35E808;
+    const auto slot = module_ + game_build::worldRva;
     const auto world = value<uintptr_t>(slot);
     if (className(world) != "World") return 0;
     const auto level = value<uintptr_t>(world + o_.persistentLevel);
@@ -661,7 +662,7 @@ bool GameReader::initialize() {
     MODULEINFO info{};
     if (!GetModuleInformation(GetCurrentProcess(), GetModuleHandleW(nullptr), &info, sizeof(info))) return false;
     module_ = uintptr_t(info.lpBaseOfDll); moduleSize_ = info.SizeOfImage;
-    namePool_ = module_ + 0xC0E7C80;
+    namePool_ = module_ + game_build::namesRva;
     if (name(0) != "None") { std::strcpy(status_, "游戏版本与已验证数据不符"); return false; }
     worldGlobal_ = findWorldGlobal();
     if (!worldGlobal_) { std::strcpy(status_, "等待当前 World"); return false; }

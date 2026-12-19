@@ -8,6 +8,8 @@ set(MINHOOK third_party/minhook)
 # Keep shared layouts consistent even if localized MSVC /showIncludes is not parsed.
 set_source_files_properties(src/game.cpp src/dllmain.cpp src/weapon_hooks.cpp
     PROPERTIES OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/game.h")
+set_property(SOURCE src/game.cpp src/injury_protection.cpp src/weapon_hooks.cpp
+    APPEND PROPERTY OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/src/game_build.h")
 
 add_library(PQOverlay SHARED
     src/dllmain.cpp src/game.cpp src/injury_protection.cpp src/weapon_hooks.cpp

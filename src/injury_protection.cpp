@@ -1,10 +1,9 @@
+#include "game_build.h"
 #include "injury_protection.h"
 #include <windows.h>
 #include <cstring>
 
 namespace {
-constexpr DWORD verifiedTimestamp = 0xdd796000;
-constexpr DWORD verifiedImageSize = 0x0d027000;
 constexpr size_t gateStride = 64;
 
 struct InjuryEntry {
@@ -15,10 +14,10 @@ struct InjuryEntry {
 
 // Wounded and Fractured, with each class's activation and reapplication slots.
 constexpr std::array<InjuryEntry, 4> entries{{
-    {0x0a8d77b0, 0x061c16d0, {0x40, 0x53, 0x48, 0x83, 0xec, 0x20, 0x80, 0xb9}},
-    {0x0a8d77b8, 0x061e5a00, {0x40, 0x55, 0x53, 0x48, 0x8b, 0xec, 0x48, 0x83}},
-    {0x0a8d7410, 0x061c16a0, {0x40, 0x53, 0x48, 0x83, 0xec, 0x20, 0x48, 0x8b}},
-    {0x0a8d7418, 0x061e59d0, {0x40, 0x53, 0x48, 0x83, 0xec, 0x20, 0x48, 0x8b}},
+    {0x0a8cc910, 0x061c0570, {0x40, 0x53, 0x48, 0x83, 0xec, 0x20, 0x80, 0xb9}},
+    {0x0a8cc918, 0x061e8880, {0x40, 0x55, 0x53, 0x48, 0x8b, 0xec, 0x48, 0x83}},
+    {0x0a8cc570, 0x061c0540, {0x40, 0x53, 0x48, 0x83, 0xec, 0x20, 0x48, 0x8b}},
+    {0x0a8cc578, 0x061e8850, {0x40, 0x53, 0x48, 0x83, 0xec, 0x20, 0x48, 0x8b}},
 }};
 
 void writeGate(unsigned char* destination, void* volatile* target, void* original) {
@@ -62,8 +61,8 @@ bool InjuryProtection::initialize() {
     const auto* dos = reinterpret_cast<const IMAGE_DOS_HEADER*>(image);
     if (dos->e_magic != IMAGE_DOS_SIGNATURE || dos->e_lfanew <= 0 || dos->e_lfanew >= 0x1000) return false;
     const auto* pe = reinterpret_cast<const IMAGE_NT_HEADERS64*>(image + dos->e_lfanew);
-    if (pe->Signature != IMAGE_NT_SIGNATURE || pe->FileHeader.TimeDateStamp != verifiedTimestamp ||
-        pe->OptionalHeader.SizeOfImage != verifiedImageSize) return false;
+    if (pe->Signature != IMAGE_NT_SIGNATURE || pe->FileHeader.TimeDateStamp != game_build::timestamp ||
+        pe->OptionalHeader.SizeOfImage != game_build::imageSize) return false;
 
     for (size_t i = 0; i < entries.size(); ++i) {
         const auto& entry = entries[i];

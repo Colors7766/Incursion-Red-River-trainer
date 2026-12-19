@@ -1,3 +1,4 @@
+#include "game_build.h"
 #include "weapon_hooks.h"
 #include "game.h"
 #include "MinHook.h"
@@ -16,12 +17,16 @@
 #include <unordered_set>
 
 namespace {
-// Steam build 27458568: core component vtable and reflected native calls.
-constexpr uintptr_t coreTickRva=0x64116c0, recoilRva=0x6453b30,
-    multiplierRva=0x6453b90, spreadRva=0x64547d0, stackRva=0x6553b90;
-constexpr uintptr_t bulletDamageRva=0x64f4f10, pointDamageRva=0x64f5010;
-constexpr uintptr_t objectsRva=0xc1cbec0, worldRva=0xc35e808, namesRva=0xc0e7c80;
-constexpr DWORD timestamp=0xdd796000, imageSize=0xd027000;
+using game_build::objectsRva;
+using game_build::worldRva;
+using game_build::namesRva;
+using game_build::timestamp;
+using game_build::imageSize;
+// FirstPersonCoreComponent vtable + 0x400; other targets are direct
+// calls from WeaponComponent, InventoryComponent and HealthComponent thunks.
+constexpr uintptr_t coreTickRva=0x6428300, recoilRva=0x64cee40,
+    multiplierRva=0x64ceea0, spreadRva=0x64cfd70, stackRva=0x64ad580;
+constexpr uintptr_t bulletDamageRva=0x6414120, pointDamageRva=0x6414220;
 constexpr UINT cleanupMessage=WM_APP+0x517;
 
 struct ResourceDefinition {
